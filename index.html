@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Singular Cam 360° - Visão Total, Proteção Máxima</title>
+    <link rel="icon" type="image/png" href="lente_dupla.jpg"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-bg: #030303; /* Preto mais profundo */
+            --secondary-bg: #0f121a; /* Azul escuro muito sutil */
+            --neon-blue: #00e1ff; /* Azul neon mais vibrante */
+            --neon-glow: 0 0 15px #00e1ff, 0 0 30px rgba(0, 225, 255, 0.5);
+            --white: #ffffff;
+            --gray: #b0b3b8;
+            --off-white: #f0f2f5;
+            --success: #28a745;
+            --alert: #ff4757;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--primary-bg);
+            color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Utilitários */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .neon-text { color: var(--neon-blue); text-shadow: var(--neon-glow); }
+        .section-title { font-size: 3rem; text-align: center; margin-bottom: 60px; text-transform: uppercase; font-weight: 800; letter-spacing: -1px;}
+        .section-title span { color: var(--neon-blue); }
+
+        /* Botão Principal */
+        .cta-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--neon-blue), #00a0e9);
+            color: #000;
+            padding: 22px 50px;
+            border-radius: 50px;
+            font-size: 1.4rem;
+            font-weight: 900;
+            text-decoration: none;
+            text-transform: uppercase;
+            box-shadow: var(--neon-glow);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid transparent;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 10px 25px rgba(0, 225, 255, 0.7);
+            border-color: var(--white);
+        }
+
+        .cta-btn::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255,255,255,0.2);
+            transform: translateX(-100%);
+            transition: 0.4s;
+        }
+        .cta-btn:hover::after { transform: translateX(100%); }
+
+        /* Header */
+        header {
+            background: rgba(3, 3, 3, 0.96);
+            padding: 18px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #1a1a1a;
+            backdrop-filter: blur(10px);
+        }
+
+        .logo { font-size: 1.8rem; font-weight: 800; text-transform: uppercase; }
+        .logo span { color: var(--neon-blue); }
+
+        nav a { color: var(--gray); text-decoration: none; margin: 0 18px; font-size: 1rem; font-weight: 500; transition: 0.3s; }
+        nav a:hover { color: var(--neon-blue); text-shadow: var(--neon-glow); }
+
+        .btn-header {
+            background: transparent;
+            color: var(--neon-blue);
+            padding: 12px 28px;
+            border-radius: 5px;
+            font-weight: 700;
+            text-decoration: none;
+            border: 2px solid var(--neon-blue);
+            transition: 0.3s;
+        }
+        .btn-header:hover {
+            background: var(--neon-blue);
+            color: #000;
+            box-shadow: var(--neon-glow);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 180px 5% 100px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 100vh;
+            background: 
+                radial-gradient(circle at 80% 20%, rgba(0, 225, 255, 0.15) 0%, rgba(3, 3, 3, 0) 40%),
+                radial-gradient(circle at 10% 80%, rgba(0, 160, 233, 0.1) 0%, rgba(3, 3, 3, 0) 30%);
+        }
+
+        .hero-content { flex: 0 0 55%; max-width: 650px; }
+        .hero h1 { font-size: 4rem; line-height: 1.1; margin-bottom: 25px; font-weight: 900; letter-spacing: -2px; }
+        .hero h1 span { color: var(--neon-blue); }
+        .hero p { font-size: 1.4rem; color: var(--gray); margin-bottom: 40px; font-weight: 400;}
+
+        .price-hero { margin-bottom: 45px; background: #0a0a0a; padding: 20px; border-radius: 10px; display: inline-block; border: 1px solid #1a1a1a; }
+        .old-price { text-decoration: line-through; color: #777; font-size: 1.3rem; margin-right: 15px;}
+        .new-price { font-size: 3.5rem; font-weight: 900; color: var(--white); display: inline-block; }
+        .promo-tag { background: var(--alert); color: #fff; padding: 5px 12px; border-radius: 5px; font-size: 0.9rem; vertical-align: middle; margin-left: 10px; font-weight: 700; }
+
+        .hero-image { flex: 0 0 40%; text-align: right; position: relative; }
+        .hero-image img { width: 100%; max-width: 450px; filter: drop-shadow(0 0 30px rgba(0, 225, 255, 0.4)); animation: float 6s ease-in-out infinite; }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Imagens Dinâmicas */
+        .img-box {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+            margin-bottom: 60px;
+            border: 2px solid #1a1a1a;
+            transition: 0.4s;
+        }
+        .img-box:hover { border-color: var(--neon-blue); transform: scale(1.01); }
+        .img-box img { width: 100%; display: block; }
+        
+        .img-label {
+            position: absolute;
+            top: 20px; left: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            color: var(--neon-blue);
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            border: 1px solid var(--neon-blue);
+        }
+
+        /* Dual Lens Section */
+        .dual-lens { padding: 100px 5%; background-color: var(--secondary-bg); }
+        .dual-lens .img-box { max-width: 900px; margin: 0 auto 50px; }
+        .dual-text { max-width: 800px; margin: 0 auto; text-align: center; }
+        .dual-text h3 { font-size: 2.2rem; margin-bottom: 20px; font-weight: 700; }
+        .dual-text p { font-size: 1.1rem; color: var(--gray); margin-bottom: 30px; }
+
+        /* Benefits Grid */
+        .benefits-small { padding: 80px 5%; background-color: var(--primary-bg); text-align: center;}
+        .benefits-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .benefit-card-small {
+            background: #0a0a0a;
+            padding: 40px;
+            border-radius: 15px;
+            border: 1px solid #1a1a1a;
+            transition: 0.3s;
+        }
+        .benefit-card-small:hover { border-color: var(--neon-blue); transform: translateY(-10px); }
+        .benefit-card-small i { font-size: 3.5rem; color: var(--neon-blue); margin-bottom: 25px; text-shadow: var(--neon-glow);}
+        .benefit-card-small h3 { font-size: 1.5rem; margin-bottom: 15px; font-weight: 700;}
+        .benefit-card-small p { font-size: 1rem; color: var(--gray);}
+
+        /* Tracking Section */
+        .tracking { padding: 100px 5%; background-color: var(--secondary-bg); }
+        .tracking .container { display: flex; align-items: center; justify-content: space-between; }
+        .tracking-content { flex: 0 0 45%; }
+        .tracking-content h2 { font-size: 3rem; margin-bottom: 20px; line-height: 1.2; font-weight: 800;}
+        .tracking-content h2 span { color: var(--neon-blue); }
+        .tracking-content p { font-size: 1.2rem; color: var(--gray); margin-bottom: 40px;}
+        .tracking-image { flex: 0 0 50%; max-width: 600px; }
+        .tracking .img-box { margin-bottom: 0; }
+
+        /* Scarcity Bar */
+        .scarcity-bar {
+            background: linear-gradient(90deg, #ff4757, #ff6b81);
+            color: #fff;
+            padding: 18px;
+            text-align: center;
+            font-weight: 800;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+        .scarcity-bar::after {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%; width: 200%; height: 200%;
+            background: linear-gradient(60deg, transparent, rgba(255,255,255,0.2), transparent);
+            transform: rotate(30deg);
+            animation: shine 4s infinite;
+        }
+        @keyframes shine { 0% { left: -100%; } 100% { left: 100%; } }
+
+        /* Testimonials */
+        .testimonials { padding: 100px 5%; background-color: var(--primary-bg); }
+        .testimonial-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .testimonial-card {
+            background: #0a0a0a;
+            padding: 35px;
+            border-radius: 15px;
+            border: 1px solid #1a1a1a;
+            position: relative;
+        }
+        .testimonial-card::before { content: '\f10d'; font-family: 'Font Awesome 5 Free'; font-weight: 900; position: absolute; top: 20px; left: 20px; font-size: 2rem; color: rgba(0, 225, 255, 0.1); }
+        .stars { color: #ffcc00; margin-bottom: 15px; font-size: 1.1rem;}
+        .testimonial-card p { font-style: italic; color: var(--off-white); margin-bottom: 20px; font-size: 1rem; position: relative; z-index: 1;}
+        .testimonial-author { font-weight: 700; color: var(--neon-blue); }
+
+        /* Final Offer */
+        .final-offer { padding: 120px 5%; background: radial-gradient(circle, #0a1120 0%, var(--primary-bg) 70%); text-align: center; border-top: 1px solid #1a1a1a; }
+        .final-offer h2 { font-size: 3.5rem; margin-bottom: 20px; font-weight: 900; }
+        .final-offer p { font-size: 1.4rem; color: var(--gray); margin-bottom: 50px; max-width: 700px; margin-left: auto; margin-right: auto; }
+        
+        .offer-box {
+            background: #0a0a0a;
+            padding: 40px;
+            border-radius: 15px;
+            border: 2px solid var(--neon-blue);
+            box-shadow: var(--neon-glow);
+            display: inline-block;
+            margin-bottom: 50px;
+        }
+        .offer-box .price-hero { background: transparent; border: none; padding: 0; margin-bottom: 15px; }
+        .guarantee { color: var(--success); font-weight: 700; margin-top: 15px; font-size: 1rem; }
+
+        /* Footer */
+        footer { padding: 60px 5%; text-align: center; border-top: 1px solid #1a1a1a; color: #555; font-size: 0.9rem; background-color: #030303;}
+        footer p { margin-bottom: 10px; }
+        footer a { color: #555; text-decoration: none; margin: 0 10px; }
+        footer a:hover { color: var(--neon-blue); }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 1024px) {
+            .hero h1 { font-size: 3rem; }
+            .section-title { font-size: 2.5rem; }
+        }
+
+        @media (max-width: 768px) {
+            header { padding: 15px 20px; }
+            header nav { display: none; }
+            .hero { flex-direction: column; text-align: center; padding-top: 140px; }
+            .hero-content { flex: 0 0 100%; max-width: 100%; margin-bottom: 60px; }
+            .hero-image { flex: 0 0 100%; text-align: center; width: 100%; }
+            .hero h1 { font-size: 2.8rem; }
+            .tracking .container { flex-direction: column-reverse; text-align: center; }
+            .tracking-content { flex: 0 0 100%; margin-top: 50px; }
+            .section-title { font-size: 2.2rem; }
+            .cta-btn { font-size: 1.2rem; padding: 18px 35px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">SINGULAR <span>CAM 360°</span></div>
+        <nav>
+            <a href="#inicio">Início</a>
+            <a href="#tecnologia">Tecnologia</a>
+            <a href="#depoimentos">Depoimentos</a>
+            <a href="#oferta">Oferta</a>
+        </nav>
+        <a href="https://pay.sunize.com.br/dJRItHly" class="btn-header">COMPRAR</a>
+    </header>
+
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <h1>Visão Total. Proteção Máxima. <br><span>Tecnologia Lente Dupla</span></h1>
+            <p>A nova Singular Cam 360° combina a clareza de 6MP com dois ângulos de visão simultâneos para que você nunca perca nada.</p>
+            
+            <div class="price-hero">
+                <span class="old-price">De R$ 140,00</span>
+                <span class="new-price">R$ 99,90</span>
+                <span class="promo-tag">OFERTA DE LANÇAMENTO</span>
+            </div>
+
+            <a href="https://pay.sunize.com.br/dJRItHly" class="cta-btn">👉 GARANTIR MINHA AGORA</a>
+        </div>
+        <div class="hero-image">
+            <img src="lente_dupla.jpg" alt="Singular Cam 360 - Visão Noturna Lente Dupla">
+        </div>
+    </section>
+
+    <div class="scarcity-bar">
+        ⚠️ ATENÇÃO: Últimas unidades do primeiro lote promocional! O preço vai subir em breve.
+    </div>
+
+    <section class="dual-lens" id="tecnologia">
+        <div class="container">
+            <h2 class="section-title">O Poder das <span>Duas Lentes</span></h2>
+            <div class="img-box">
+                <img src="lente_dupla.jpg" alt="Câmera Singular Cam 360 com Lente Dupla em Ambiente Externo">
+                <div class="img-label">Tecnologia Dual Lens</div>
+            </div>
+            <div class="dual-text">
+                <h3>Duplique sua Segurança</h3>
+                <p>Enquanto uma lente monitora uma área fixa, a outra faz a cobertura PTZ 360°. Isso significa que você pode ver detalhes de perto em uma imagem enquanto mantém a visão panorâmica da área na outra. É a eficiência de duas câmeras em um único dispositivo.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="tracking">
+        <div class="container">
+            <div class="tracking-image">
+                <div class="img-box">
+                    <img src="rastreamento.jpg" alt="Rastreamento Automático Inteligente Singular Cam 360">
+                    <div class="img-label">AI Auto Tracking</div>
+                </div>
+            </div>
+            <div class="tracking-content">
+                <h2>Rastreamento <span>Inteligente</span></h2>
+                <p>Equipada com inteligência artificial avançada, a Singular Cam 360° não apenas detecta movimento, mas **segue o alvo**. Se uma pessoa ou veículo entrar no campo de visão, a lente PTZ irá travá-lo e acompanhá-lo por toda a cena, garantindo que você tenha um registro completo da ação.</p>
+                <a href="https://pay.sunize.com.br/dJRItHly" class="cta-btn">QUERO ESSA TECNOLOGIA</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="benefits-small">
+        <div class="container">
+            <h2 class="section-title">Muito Mais que <span>Imagens</span></h2>
+            <div class="benefits-grid">
+                <div class="benefit-card-small">
+                    <i class="fas fa-video"></i>
+                    <h3>Qualidade 6MP Ultra HD</h3>
+                    <p>Resolução cristalina para zoom digital poderoso sem perder definição.</p>
+                </div>
+                <div class="benefit-card-small">
+                    <i class="fas fa-moon"></i>
+                    <h3>Visão Noturna Colorida</h3>
+                    <p>LEDs potentes que capturam cores vivas mesmo no escuro total.</p>
+                </div>
+                <div class="benefit-card-small">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Proteção IP66</h3>
+                    <p>Totalmente à prova de chuva, sol e poeira para uso externo.</p>
+                </div>
+                <div class="benefit-card-small">
+                    <i class="fas fa-comments"></i>
+                    <h3>Áudio Bidirecional</h3>
+                    <p>Fale e ouça através da câmera diretamente pelo seu celular.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials" id="depoimentos">
+        <div class="container">
+            <h2 class="section-title">O que Dizem Nossos <span>Clientes</span></h2>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"O sistema de duas telas no app é o melhor! Consigo ver o portão e a rua ao mesmo tempo. A qualidade da imagem à noite é impressionante."</p>
+                    <div class="testimonial-author">- Fernando M., Proprietário de Casa</div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"Instalei na minha loja e o rastreamento automático é fantástico. Ele segue as pessoas certinho. Sinto muito mais segurança agora."</p>
+                    <div class="testimonial-author">- Carla S., Lojista</div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"O custo-benefício é imbatível. Uma câmera que faz o trabalho de duas e com essa qualidade por menos de 100 reais? Sensacional."</p>
+                    <div class="testimonial-author">- Roberto P., Especialista em Segurança</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="final-offer" id="oferta">
+        <div class="container">
+            <h2>Última Chance!</h2>
+            <p>Não deixe a segurança da sua família ou do seu negócio para depois. Garanta agora a tecnologia de ponta da Singular Cam 360° pelo preço de lançamento.</p>
+            
+            <div class="offer-box">
+                <div class="price-hero">
+                    <span class="old-price">De R$ 140,00</span>
+                    <span class="new-price">Por apenas R$ 99,90</span>
+                </div>
+                <a href="https://pay.sunize.com.br/dJRItHly" class="cta-btn">👉 COMPRAR COM DESCONTO</a>
+                <p class="guarantee"><i class="fas fa-check-circle"></i> Compra 100% Segura | Garantia de 30 Dias</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>🔒 Site Seguro | Pagamento Processado por Sunize</p>
+        <p>© 2026 Singular Cam 360° - Tecnologia e Segurança. Todos os direitos reservados.</p>
+        <p>
+            <a href="#">Termos de Uso</a> | 
+            <a href="#">Política de Privacidade</a> | 
+            Contato: suporte@singularcam360.com
+        </p>
+    </footer>
+
+</body>
+</html>
